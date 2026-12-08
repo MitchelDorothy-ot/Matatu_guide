@@ -7,8 +7,8 @@ class Route(models.Model):
     sacco_name = models.CharField(max_length=100, blank=True)          # like Super Metro
     boarding_point = models.CharField(max_length=100, blank=True)      # like Rongai stage
     route_number = models.CharField(max_length=10, blank=True)
-    official_off_peak_fare = models.PositiveIntegerField(null=True, blank=True)   # KES
-    official_peak_fare = models.PositiveIntegerField(null=True, blank=True)       # KES
+    official_off_peak_fare = models.PositiveIntegerField(null=True, blank=True)   
+    official_peak_fare = models.PositiveIntegerField(null=True, blank=True)      
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

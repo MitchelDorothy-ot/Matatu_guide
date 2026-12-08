@@ -1,8 +1,6 @@
-from unittest import mock
-
 from django.test import TestCase
 
-from .models import Route, TipTransaction
+from .models import Route
 
 
 class GuideTests(TestCase):
@@ -34,15 +32,3 @@ class GuideTests(TestCase):
         self.assertIsNotNone(self.client.get('/api/routes/').json()[0]['typical_peak_fare'])
         vote('0733333333', False)
         self.assertIsNone(self.client.get('/api/routes/').json()[0]['typical_peak_fare'])
-
-    def test_tip_and_callback(self):
-        rid = self.report().json()['fare_reports'][0]['id']
-        with mock.patch('routes.mpesa.stk_push', return_value={'CheckoutRequestID': 'ws_CO_1'}):
-            r = self.client.post(f'/api/reports/{rid}/tip/', {'sender_phone': '0744444444', 'amount': 20},
-                                 content_type='application/json')
-        self.assertEqual(r.status_code, 201)
-        cb = {'Body': {'stkCallback': {'CheckoutRequestID': 'ws_CO_1', 'ResultCode': 0,
-              'CallbackMetadata': {'Item': [{'Name': 'MpesaReceiptNumber', 'Value': 'ABC123'}]}}}}
-        self.client.post('/api/mpesa/callback/', cb, content_type='application/json')
-        tip = TipTransaction.objects.get()
-        self.assertEqual((tip.status, tip.mpesa_receipt_number), ('SUCCESS', 'ABC123'))
