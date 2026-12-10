@@ -1,0 +1,15 @@
+:root { --ink: #16202a; --paper: #edf1f3; --plate: #ffc400; --ok: #14805e; --bad: #b3372b; }
+body { background: var(--paper); color: var(--ink); font-family: 'Bricolage Grotesque', system-ui, sans-serif; }
+.brand { font-weight: 800; font-size: 1.4rem; letter-spacing: -0.02em; cursor: pointer; }
+.btn-plate { background: var(--plate); color: var(--ink); font-weight: 600; border: 2px solid var(--ink); }
+.btn-plate:hover { background: #ffd23d; color: var(--ink); }
+.plate { display: inline-flex; flex-direction: column; align-items: center; min-width: 5.5rem;
+  background: var(--plate); border: 2px solid var(--ink); border-radius: 6px; padding: .25rem .6rem; line-height: 1.1; }
+.plate b { font-size: 1.5rem; font-weight: 800; }
+.plate small { font-size: .72rem; }
+.plate.empty { background: transparent; border-style: dashed; color: #5b6770; }
+.route-row { cursor: pointer; background: #fff; border: 1px solid #d3dbe0; border-left: 6px solid var(--plate); }
+.route-row:hover, .route-row:focus-visible { border-left-color: var(--ink); outline: none; }
+.ok { color: var(--ok); font-weight: 600; }
+.bad { color: var(--bad); font-weight: 600; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
