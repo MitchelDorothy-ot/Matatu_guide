@@ -53,7 +53,7 @@ export default function RouteDetail({ id, onBack }) {
       {error && <div className="alert alert-danger">{error}</div>}
       {notice && <div className="alert alert-success">{notice}</div>}
 
-      <h2 className="h5">Recent fare reports</h2>
+      <h2 className="h5"><i className="bi bi-chat-square-text me-2"></i>Recent fare reports</h2>
       <input className="form-control form-control-sm mb-2" style={{ maxWidth: 320 }} placeholder="Your phone (to confirm or dispute)"
         value={voterPhone} onChange={e => setVoterPhone(e.target.value)} />
       <p className="small text-secondary">Your number is only used to stop double voting. It is never shown to others.</p>
@@ -69,8 +69,8 @@ export default function RouteDetail({ id, onBack }) {
                 {r.is_flagged && <span className="badge text-bg-danger ms-2">Disputed</span>}</div>
             </span>
             <span className="btn-group btn-group-sm">
-              <button className="btn btn-outline-success" onClick={() => vote(r.id, true)}>Confirm</button>
-              <button className="btn btn-outline-danger" onClick={() => vote(r.id, false)}>Dispute</button>
+              <button className="btn btn-outline-success" onClick={() => vote(r.id, true)}><i className="bi bi-check-lg"></i> Confirm</button>
+              <button className="btn btn-outline-danger" onClick={() => vote(r.id, false)}><i className="bi bi-x-lg"></i> Dispute</button>
               <button className="btn btn-outline-dark" onClick={() => setTipFor(tipFor === r.id ? null : r.id)}>Tip</button>
             </span>
             {tipFor === r.id && <div className="w-100"><TipForm reportId={r.id} /></div>}
@@ -78,7 +78,7 @@ export default function RouteDetail({ id, onBack }) {
         ))}
       </ul>
 
-      <h2 className="h5">Report the fare you paid</h2>
+      <h2 className="h5"><i className="bi bi-pencil-square me-2"></i>Report the fare you paid</h2>
       <form onSubmit={submitReport} className="row g-2">
         <div className="col-sm-6"><input className="form-control" placeholder="Your name (optional)" value={form.contributor_name}
           onChange={e => setForm({ ...form, contributor_name: e.target.value })} /></div>

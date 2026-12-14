@@ -13,3 +13,11 @@ body { background: var(--paper); color: var(--ink); font-family: 'Bricolage Grot
 .ok { color: var(--ok); font-weight: 600; }
 .bad { color: var(--bad); font-weight: 600; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.hero { background: linear-gradient(135deg, #16202a 0%, #26415a 100%); color: #fff; }
+.hero-badge { background: var(--plate); color: var(--ink); font-weight: 600; }
+.hero-sub { color: #cfd9e1; }
+.hero-matatu { width: 100%; max-width: 320px; display: block; margin-left: auto; }
+.step-icon { width: 3rem; height: 3rem; border-radius: 50%; background: var(--plate); border: 2px solid var(--ink);
+  display: inline-flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+.route-icon { font-size: 1.6rem; }
+.footer { color: #5b6770; font-size: .85rem; }
