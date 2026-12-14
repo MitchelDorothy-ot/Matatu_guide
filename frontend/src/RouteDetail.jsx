@@ -71,7 +71,7 @@ export default function RouteDetail({ id, onBack }) {
             <span className="btn-group btn-group-sm">
               <button className="btn btn-outline-success" onClick={() => vote(r.id, true)}><i className="bi bi-check-lg"></i> Confirm</button>
               <button className="btn btn-outline-danger" onClick={() => vote(r.id, false)}><i className="bi bi-x-lg"></i> Dispute</button>
-              <button className="btn btn-outline-dark" onClick={() => setTipFor(tipFor === r.id ? null : r.id)}>Tip</button>
+              <button className="btn btn-outline-dark" onClick={() => setTipFor(tipFor === r.id ? null : r.id)}><i className="bi bi-currency-dollar"></i> Tip</button>
             </span>
             {tipFor === r.id && <div className="w-100"><TipForm reportId={r.id} /></div>}
           </li>
