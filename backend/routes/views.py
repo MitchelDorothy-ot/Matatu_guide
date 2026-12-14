@@ -63,7 +63,7 @@ def verify_report(request, pk):
 
 @api_view(['POST'])
 def tip_report(request, pk):
-    #Start an M-Pesa STK Push. The money goes to YOUR shortcode, not the contributor.
+    # Start an M-Pesa STK Push. The money goes to YOUR shortcode, not the contributor.
     try:
         report = FareReport.objects.get(pk=pk)
         phone = valid_phone(request.data.get('sender_phone', ''))
@@ -78,7 +78,8 @@ def tip_report(request, pk):
         return Response({'error': 'Tips must be between 1 and 500 KES.'}, status=400)
     try:
         result = mpesa.stk_push(phone, amount, f'TIP{report.id}')
-    except Exception:
+    except Exception as e:
+        print('M-PESA ERROR:', repr(e), getattr(getattr(e, 'response', None), 'text', ''))
         return Response({'error': 'M-Pesa could not start the payment. Check your Daraja settings.'}, status=502)
     tip = TipTransaction.objects.create(fare_report=report, sender_phone=phone, amount=amount,
                                         checkout_request_id=result['CheckoutRequestID'])

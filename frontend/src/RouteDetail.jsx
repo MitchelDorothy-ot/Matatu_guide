@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import { api } from './api.js'
 import Plate from './Plate.jsx'
+import TipForm from './TipForm.jsx'
 
 const EMPTY = { contributor_name: '', contributor_phone: '', amount_paid: '', time_of_day: 'peak', notes: '' }
+
 
 export default function RouteDetail({ id, onBack }) {
   const [route, setRoute] = useState(null)
@@ -10,6 +12,7 @@ export default function RouteDetail({ id, onBack }) {
   const [voterPhone, setVoterPhone] = useState('')
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
+  const [tipFor, setTipFor] = useState(null)
 
   useEffect(() => { api(`/routes/${id}/`).then(setRoute).catch(e => setError(e.message)) }, [id])
 
@@ -68,7 +71,9 @@ export default function RouteDetail({ id, onBack }) {
             <span className="btn-group btn-group-sm">
               <button className="btn btn-outline-success" onClick={() => vote(r.id, true)}>Confirm</button>
               <button className="btn btn-outline-danger" onClick={() => vote(r.id, false)}>Dispute</button>
+              <button className="btn btn-outline-dark" onClick={() => setTipFor(tipFor === r.id ? null : r.id)}>Tip</button>
             </span>
+            {tipFor === r.id && <div className="w-100"><TipForm reportId={r.id} /></div>}
           </li>
         ))}
       </ul>
