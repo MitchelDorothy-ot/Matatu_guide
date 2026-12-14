@@ -1,0 +1,1 @@
+/api/*  https://dorothydev26.pythonanywhere.com/api/:splat  200
